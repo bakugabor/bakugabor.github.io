@@ -1,4 +1,7 @@
 (() => {
+  document.querySelectorAll('a[href*="WrapMonkeyDS"]').forEach((link) => {
+    link.href = link.href.includes('m.me/') ? 'https://m.me/AutoFolieDS' : 'https://www.facebook.com/AutoFolieDS';
+  });
   const isHungarian = document.documentElement.lang === 'hu';
   const heroSlides = isHungarian
     ? [

@@ -1,3 +1,4 @@
+document.querySelectorAll('a[href*="WrapMonkeyDS"]').forEach((link) => { link.href = 'https://m.me/AutoFolieDS'; });
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
 

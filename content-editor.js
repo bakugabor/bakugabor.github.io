@@ -1,4 +1,7 @@
 (() => {
+  document.querySelectorAll('a[href*="WrapMonkeyDS"]').forEach((link) => {
+    link.href = 'https://m.me/AutoFolieDS';
+  });
   const pageByFile = {
     'tonovanie-autoskiel.html': 'tint', 'tonovanie-autoskiel-hu.html': 'tint',
     'ppf-ochrana-laku.html': 'ppf', 'ppf-ochrana-laku-hu.html': 'ppf',
