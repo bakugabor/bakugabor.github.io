@@ -1,0 +1,49 @@
+{
+  "slides": {
+    "hu": [
+      {
+        "src": "gallery-ppf-mustang.jpeg",
+        "alt": "Ford Mustang PPF fólia alkalmazása után",
+        "eyebrow": "PPF VÉDELEM · RÉSZLET",
+        "title": "LÁTHATÓ VÉDELEM",
+        "text": "A védőfólia megőrzi a fényezés értékét, miközben a Mustang egyedi, matt karakterét is kiemeli."
+      },
+      {
+        "src": "gallery-ppf-dodge.jpeg",
+        "alt": "PPF fóliával védett Dodge",
+        "eyebrow": "PPF FÓLIA · MEGVALÓSÍTÁS",
+        "title": "VÉDETT FELÜLET",
+        "text": "A gondosan felhelyezett fólia a mindennapi használatnál is segít megóvni az autó felületét."
+      }
+    ],
+    "sk": [
+      {
+        "src": "gallery-ppf-mustang.jpeg",
+        "alt": "Ford Mustang po aplikácii PPF fólie",
+        "eyebrow": "PPF OCHRANA · DETAIL",
+        "title": "VIDITEĽNÁ OCHRANA",
+        "text": "Ochranná fólia pomáha zachovať hodnotu laku a zároveň zvýrazní jedinečný matný charakter Mustangu."
+      },
+      {
+        "src": "gallery-ppf-dodge.jpeg",
+        "alt": "Dodge chránený PPF fóliou",
+        "eyebrow": "PPF FÓLIA · REALIZÁCIA",
+        "title": "CHRÁNENÝ POVRCH",
+        "text": "Precízne aplikovaná fólia pomáha chrániť povrch auta aj pri každodennom používaní."
+      }
+    ]
+  },
+  "promotion": {
+    "enabled": false,
+    "sk": {
+      "title": "",
+      "text": "",
+      "button": ""
+    },
+    "hu": {
+      "title": "",
+      "text": "",
+      "button": ""
+    }
+  }
+}

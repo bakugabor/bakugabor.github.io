@@ -15,7 +15,7 @@
         { src: 'gallery-ppf-dodge.jpeg', alt: 'Dodge chránený PPF fóliou', eyebrow: 'PPF FÓLIA · REALIZÁCIA', title: 'CHRÁNENÝ POVRCH', text: 'Precízne aplikovaná fólia pomáha chrániť povrch auta aj pri každodennom používaní.' }
       ];
 
-  const galleryPhotos = [
+  let galleryPhotos = [
     ['gallery-tint-01-skoda-white.jpeg', isHungarian ? 'Sötétített ablakos Škoda' : 'Škoda s tónovanými sklami'],
     ['gallery-wrap-05-bmw-roof-detail.jpeg', isHungarian ? 'BMW wrap fólia részlet' : 'Detail wrap fólie BMW'],
     ['gallery-ppf-dodge.jpeg', isHungarian ? 'Dodge PPF fólia védelemmel' : 'Dodge s ochranou PPF fóliou'],
@@ -36,6 +36,16 @@
   const heroTitle = hero?.querySelector('.hero-copy h1');
   const heroText = hero?.querySelector('.hero-copy > span');
   const heroCount = hero?.querySelector('.hero-count');
+  const heroInfo = hero?.querySelector('.hero-copy a:first-child');
+  const heroOffer = hero?.querySelector('.hero-copy a:nth-child(2)');
+  const heroNote = hero?.querySelector('.hero-copy small');
+  if (heroImage && heroEyebrow && heroTitle && heroText) {
+    heroSlides[0] = {
+      src: heroImage.getAttribute('src'), alt: heroImage.alt,
+      eyebrow: heroEyebrow.textContent, title: heroTitle.textContent, text: heroText.textContent,
+      info: heroInfo?.textContent, offer: heroOffer?.textContent, note: heroNote?.textContent
+    };
+  }
   let heroIndex = 0;
 
   const showHero = (nextIndex) => {
@@ -45,6 +55,9 @@
     if (heroEyebrow) heroEyebrow.textContent = slide.eyebrow;
     if (heroTitle) heroTitle.textContent = slide.title;
     if (heroText) heroText.textContent = slide.text;
+    for (const [element, key] of [[heroInfo, 'info'], [heroOffer, 'offer'], [heroNote, 'note']]) {
+      if (element && (slide[key] ?? heroSlides[0][key]) !== undefined) element.textContent = slide[key] ?? heroSlides[0][key];
+    }
     if (heroCount) heroCount.textContent = `${String(heroIndex + 1).padStart(2, '0')} / ${String(heroSlides.length).padStart(2, '0')}`;
   };
 
@@ -64,13 +77,78 @@
   };
 
   const openGallery = (index = 0) => {
-    if (!dialog) return;
+    if (!dialog || !galleryPhotos.length) return;
     showGalleryPhoto(index);
     if (!dialog.open) dialog.showModal();
   };
 
   document.querySelector('.gallery-open-all')?.addEventListener('click', () => openGallery(0));
-  document.querySelectorAll('.gallery-item').forEach((item, index) => item.addEventListener('click', () => openGallery(index)));
+  const thumbnails = [...document.querySelectorAll('.gallery-item')];
+  thumbnails.forEach((item, index) => item.addEventListener('click', () => openGallery(index)));
+  const galleryLang = isHungarian ? 'hu' : 'sk';
+
+  function showPromotion(promo) {
+    const copy = promo?.[galleryLang];
+    if (!promo?.enabled || !copy?.title?.trim() || !copy?.text?.trim() || dialog?.open) return;
+    const modal = document.createElement('dialog');
+    modal.className = 'home-promotion';
+    modal.setAttribute('aria-labelledby', 'home-promotion-title');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = isHungarian ? 'Bezárás' : 'Zavrieť';
+    close.addEventListener('click', () => modal.close());
+    const title = document.createElement('h2');
+    title.id = 'home-promotion-title';
+    title.textContent = copy.title;
+    const text = document.createElement('p');
+    text.textContent = copy.text;
+    const actions = document.createElement('div');
+    actions.append(close);
+    if (copy.button?.trim()) {
+      const link = document.createElement('a');
+      link.href = isHungarian ? '#kapcsolat' : '#kontakt';
+      link.textContent = copy.button;
+      link.addEventListener('click', () => modal.close());
+      actions.append(link);
+    }
+    modal.append(title, text, actions);
+    modal.addEventListener('close', () => modal.remove(), { once: true });
+    document.body.append(modal);
+    modal.showModal();
+  }
+
+  fetch('/content/homepage-extras.json', { cache: 'no-cache' })
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      if (data?.slides?.[galleryLang]?.length === 2) {
+        heroSlides.splice(1, 2, ...data.slides[galleryLang]);
+        if (heroIndex !== 0) showHero(heroIndex);
+      }
+      showPromotion(data?.promotion);
+    })
+    .catch(() => {});
+
+  fetch('/content/gallery.json', { cache: 'no-cache' })
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      if (!Array.isArray(data?.home)) return;
+      galleryPhotos = data.home.map(entry => [entry.image, entry[galleryLang] || (isHungarian ? 'Galériakép' : 'Fotografia z galérie')]);
+      thumbnails.forEach((item, index) => {
+        const photo = galleryPhotos[index];
+        item.hidden = !photo;
+        item.style.display = photo ? '' : 'none';
+        if (!photo) return;
+        const img = item.querySelector('img');
+        [img.src, img.alt] = photo;
+      });
+      const all = document.querySelector('.gallery-open-all');
+      if (all) all.style.display = galleryPhotos.length ? '' : 'none';
+      if (dialog?.open) {
+        if (galleryPhotos.length) showGalleryPhoto(Math.min(galleryIndex, galleryPhotos.length - 1));
+        else dialog.close();
+      }
+    })
+    .catch(() => {});
   dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
   dialog?.querySelector('.lightbox-prev')?.addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
   dialog?.querySelector('.lightbox-next')?.addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));

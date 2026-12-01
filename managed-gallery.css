@@ -1,0 +1,11 @@
+.managed-gallery { width: min(1120px, calc(100% - 32px)); margin: 3rem auto; }
+.managed-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: .75rem; }
+.managed-gallery button { cursor: pointer; font: inherit; }
+.managed-gallery-grid button { display: block; padding: 0; border: 0; border-radius: 9px; overflow: hidden; background: #222; }
+.managed-gallery-grid img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.managed-gallery > button, .managed-gallery-dialog button { padding: .5rem .85rem; border: 1px solid #87909a; border-radius: 6px; background: #fff; color: #14171a; }
+.managed-gallery > button { margin-top: .75rem; }
+.managed-gallery-dialog { background: #16191c; color: #fff; border: 0; border-radius: 10px; max-width: min(calc(100vw - 24px), 1000px); max-height: 95vh; }
+.managed-gallery-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.managed-gallery-dialog img { display: block; height: auto; width: auto; max-width: 100%; max-height: 72vh; margin: auto; object-fit: contain; }
+.managed-gallery-dialog div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-top: .75rem; }

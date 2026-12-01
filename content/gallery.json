@@ -20,6 +20,21 @@
     },
     {
       "image": "/uploads/img_6282.jpeg"
+    },
+    {
+      "image": "/gallery-ppf-mustang.jpeg"
+    },
+    {
+      "image": "/gallery-ppf-dodge.jpeg"
+    },
+    {
+      "image": "/gallery-ppf-display-bmw.jpeg"
+    },
+    {
+      "image": "/gallery-ppf-bmw-exterior.jpeg"
+    },
+    {
+      "image": "/gallery-ppf-display-skoda.jpeg"
     }
   ],
   "tint": [
@@ -46,6 +61,72 @@
     },
     {
       "image": "/uploads/1793293532814-img_5274.jpeg"
+    },
+    {
+      "image": "/gallery-tint-camaro-side-rear.jpeg"
+    },
+    {
+      "image": "/gallery-tint-camaro-side.jpeg"
+    },
+    {
+      "image": "/gallery-tint-camaro-door.jpeg"
+    },
+    {
+      "image": "/gallery-tint-camaro-rear-indoor.jpeg"
+    },
+    {
+      "image": "/gallery-tint-camaro-rear.jpeg"
+    },
+    {
+      "image": "/gallery-tint-skoda-side.jpeg"
+    },
+    {
+      "image": "/gallery-tint-skoda-rear.jpeg"
+    },
+    {
+      "image": "/gallery-tint-mustang.jpeg"
+    },
+    {
+      "image": "/gallery-tint-mustang-window.jpeg"
+    },
+    {
+      "image": "/gallery-tint-ora.jpeg"
+    },
+    {
+      "image": "/gallery-tint-ora-window.jpeg"
+    },
+    {
+      "image": "/gallery-tonovanie-skiel.jpeg"
+    },
+    {
+      "image": "/gallery-tint-01-skoda-white.jpeg"
+    },
+    {
+      "image": "/gallery-tint-02-skoda-karoq.jpeg"
+    },
+    {
+      "image": "/gallery-tint-03-toyota-van.jpeg"
+    },
+    {
+      "image": "/gallery-tint-04-panoramic-roof.jpeg"
+    },
+    {
+      "image": "/gallery-tint-05-fiat-van.jpeg"
+    },
+    {
+      "image": "/gallery-tint-06-mg-suv.jpeg"
+    },
+    {
+      "image": "/gallery-tint-07-mercedes.jpeg"
+    },
+    {
+      "image": "/gallery-tint-08-opel.jpeg"
+    },
+    {
+      "image": "/gallery-tint-09-mitsubishi.jpeg"
+    },
+    {
+      "image": "/gallery-tint-10-kia.jpeg"
     }
   ],
   "wrap": [
@@ -69,9 +150,64 @@
     },
     {
       "image": "/uploads/1793293960291-img_5268.jpeg"
+    },
+    {
+      "image": "/gallery-dechrome-wrap.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-01-carbon-detail.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-02-mini.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-03-skoda-hood.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-04-bmw-spoiler.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-05-bmw-roof-detail.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-06-bmw-roof.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-07-bmw-full.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-08-skoda-trim.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-09-skoda-grille.jpeg"
+    },
+    {
+      "image": "/gallery-wrap-10-side-trim.jpeg"
     }
   ],
-  "building": [],
+  "building": [
+    {
+      "image": "/gallery-okenne-folie-budovy.jpeg"
+    },
+    {
+      "image": "/gallery-building-01-house-windows.jpeg"
+    },
+    {
+      "image": "/gallery-building-02-window.jpeg"
+    },
+    {
+      "image": "/gallery-building-03-glass-door.jpeg"
+    },
+    {
+      "image": "/gallery-building-04-interior.jpeg"
+    },
+    {
+      "image": "/gallery-building-05-interior-window.jpeg"
+    },
+    {
+      "image": "/gallery-building-06-terrace-door.jpeg"
+    }
+  ],
   "lights": [
     {
       "image": "/uploads/1793294327054-img_5747.jpeg"
@@ -81,6 +217,139 @@
     },
     {
       "image": "/uploads/1793294336415-img_5295.jpeg"
+    },
+    {
+      "image": "/gallery-lights-01-skoda-rear.jpeg"
+    },
+    {
+      "image": "/gallery-lights-02-skoda-front.jpeg"
+    },
+    {
+      "image": "/gallery-lights-03-land-rover-rear.jpeg"
+    },
+    {
+      "image": "/gallery-lights-04-land-rover-front.jpeg"
+    },
+    {
+      "image": "/gallery-lights-05-skoda-superb.jpeg"
+    },
+    {
+      "image": "/gallery-lights-06-skoda-octavia-grey.jpeg"
+    },
+    {
+      "image": "/gallery-lights-07-hyundai.jpeg"
+    },
+    {
+      "image": "/gallery-lights-08-skoda-octavia-white.jpeg"
+    }
+  ],
+  "home": [
+    {
+      "image": "/gallery-tint-01-skoda-white.jpeg",
+      "hu": "Sötétített ablakos Škoda",
+      "sk": "Škoda s tónovanými sklami"
+    },
+    {
+      "image": "/gallery-wrap-05-bmw-roof-detail.jpeg",
+      "hu": "BMW wrap fólia részlet",
+      "sk": "Detail wrap fólie BMW"
+    },
+    {
+      "image": "/gallery-ppf-dodge.jpeg",
+      "hu": "Dodge PPF fólia védelemmel",
+      "sk": "Dodge s ochranou PPF fóliou"
+    },
+    {
+      "image": "/gallery-lights-07-hyundai.jpeg",
+      "hu": "Lámpafóliázott Hyundai",
+      "sk": "Hyundai s fóliou na svetlách"
+    },
+    {
+      "image": "/gallery-tint-camaro-side.jpeg",
+      "hu": "Sötétített Camaro oldalnézetből",
+      "sk": "Tónovaný Camaro z boku"
+    },
+    {
+      "image": "/gallery-tint-skoda-side.jpeg",
+      "hu": "Sötétített Škoda oldalnézetből",
+      "sk": "Tónovaná Škoda z boku"
+    },
+    {
+      "image": "/gallery-ppf-mustang.jpeg",
+      "hu": "Ford Mustang PPF fóliával",
+      "sk": "Ford Mustang s PPF fóliou"
+    },
+    {
+      "image": "/gallery-wrap-07-bmw-full.jpeg",
+      "hu": "BMW wrap fóliázás",
+      "sk": "BMW s wrap fóliou"
+    },
+    {
+      "image": "/gallery-building-01-house-windows.jpeg",
+      "hu": "Épületablak-fólia",
+      "sk": "Okenná fólia na budove"
+    },
+    {
+      "image": "/gallery-lights-03-land-rover-rear.jpeg",
+      "hu": "Lámpafóliázott Land Rover",
+      "sk": "Land Rover s fóliou na zadných svetlách"
+    },
+    {
+      "image": "/gallery-tint-mustang-window.jpeg",
+      "hu": "Sötétített Mustang ablak",
+      "sk": "Tónované okno Mustangu"
+    },
+    {
+      "image": "/gallery-wrap-10-side-trim.jpeg",
+      "hu": "Dechrome részlet",
+      "sk": "Detail dechrome úpravy"
+    }
+  ],
+  "seats": [
+    {
+      "image": "/assets/autopotahy/gallery-ford.jpg",
+      "sk": "Ford Tourneo Custom s poťahmi",
+      "hu": "Ford Tourneo Custom üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-tiguan.jpg",
+      "sk": "Volkswagen Tiguan s poťahmi",
+      "hu": "Volkswagen Tiguan üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-toyota.jpg",
+      "sk": "Toyota RAV4 s poťahmi",
+      "hu": "Toyota RAV4 üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-kia.jpg",
+      "sk": "Kia Ceed s poťahmi",
+      "hu": "Kia Ceed üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/exclusive.png",
+      "sk": "Detail Exclusive poťahu",
+      "hu": "Exclusive üléshuzat részlete"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-skoda.png",
+      "sk": "Škoda Karoq s poťahmi",
+      "hu": "Škoda Karoq üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-touareg.png",
+      "sk": "Volkswagen Touareg s poťahmi",
+      "hu": "Volkswagen Touareg üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-hyundai.png",
+      "sk": "Hyundai i30N Fastback s poťahmi",
+      "hu": "Hyundai i30N Fastback üléshuzatokkal"
+    },
+    {
+      "image": "/assets/autopotahy/gallery-audi-detail.jpg",
+      "sk": "Detail interiéru Audi A6",
+      "hu": "Audi A6 belsőtér részlete"
     }
   ]
 }

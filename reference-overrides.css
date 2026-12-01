@@ -8,3 +8,30 @@
   .lang-toggle{padding:7px 8px}
   .footer-links{width:100%;justify-content:space-between}
 }
+.home-promotion {
+  position: fixed;
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid #ff6634;
+  border-radius: 12px;
+  background: #15181b;
+  color: #fff;
+  overflow: auto;
+}
+.home-promotion::backdrop { background: rgb(0 0 0 / 74%); }
+.home-promotion h2 { margin: 0 0 .55em; font-size: clamp(24px, 6vw, 36px); color: inherit; overflow-wrap: anywhere; }
+.home-promotion p { margin: 0 0 1.3em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.home-promotion div { display: flex; flex-wrap: wrap; gap: .6em; }
+.home-promotion button, .home-promotion a {
+  font: inherit;
+  padding: .6em 1em;
+  border: 1px solid #b0b4b8;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.home-promotion a { background: #ff6634; color: #15181b; border-color: #ff6634; }
