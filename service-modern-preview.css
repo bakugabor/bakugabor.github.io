@@ -1,4 +1,11 @@
-/* Local preview only: shared visual layer for every service page. */
+/* Shared visual layer for every service page. */
+/* The proposal panel must retain a light, readable hierarchy on every category page. */
+.category-modern.category-tint .service-hero:before{background-image:url('media/okno-tint.jpg')!important}
+.category-modern.category-ppf .service-hero:before{background-image:url('media/mustang-matte.jpg')!important}
+.category-modern .service-cta-inner{background:#15191b!important;border-color:#505759!important;border-left-color:#f1562b!important}
+.category-modern .service-cta h2{color:#fff!important}
+.category-modern .service-cta .eyebrow{color:#ff7048!important}
+.category-modern .service-cta p:not(.eyebrow){color:#e1e3df!important}
 /* The seat-cover page is an editorial light layout, so it needs explicit contrast rules. */
 .category-covers .hero-image{background:url('assets/autopotahy/gallery-kia.jpg') center/cover}.category-covers .collection>img{opacity:.68;filter:brightness(.78) contrast(1.08)}
  .category-covers .section .eyebrow{color:#d94a25}.category-covers .collection>img{mix-blend-mode:normal;opacity:.52;filter:brightness(.58) contrast(1.08)}
