@@ -38,5 +38,15 @@ button:disabled { opacity: .5; }
 .language-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; margin-block: 1rem; }
 .language-panel { min-width: 0; border: 1px solid #d5dde3; border-radius: 8px; padding: 1rem; }
 .language-panel legend { font-weight: 700; }
+.text-sections { display: grid; gap: .75rem; }
+.text-section { border: 1px solid #d5dde3; border-radius: 8px; }
+.text-section summary { padding: .8rem 1rem; font-weight: 700; cursor: pointer; }
+.text-section > .fields { margin: 0; padding: 0 .85rem .85rem; }
+.text-entry { padding: .75rem; border: 1px solid #d5dde3; border-radius: 8px; }
+.text-entry:focus-within { border-color: #697887; }
+.text-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .55rem; margin-top: .65rem; }
+.text-comparison > div { background: #edf0f3; padding: .55rem .7rem; border-radius: 6px; min-width: 0; overflow-wrap: anywhere; }
+.text-comparison > div:last-child { background: #e8f4ec; }
+.text-comparison p { margin: .25rem 0 0; }
 #status:empty { display: none; }
 #status { background: #fff2df; border: 1px solid #ba7226; border-radius: 8px; padding: .6rem .8rem; position: sticky; bottom: 4.5rem; }

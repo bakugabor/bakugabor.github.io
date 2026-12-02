@@ -2,15 +2,15 @@
   "slides": {
     "hu": [
       {
-        "src": "gallery-ppf-mustang.jpeg",
-        "alt": "Ford Mustang PPF fólia alkalmazása után",
-        "eyebrow": "PPF VÉDELEM · RÉSZLET",
-        "title": "LÁTHATÓ VÉDELEM",
-        "text": "A védőfólia megőrzi a fényezés értékét, miközben a Mustang egyedi, matt karakterét is kiemeli."
+        "src": "media/hero-volvo.jpeg",
+        "alt": "Fehér Volvo szemből az Autofólie DS-nél",
+        "eyebrow": "PPF FÉNYEZÉSVÉDELEM",
+        "title": "ÁTLÁTSZÓ VÉDŐFÓLIA",
+        "text": "A PPF fólia segít óvni a fényezést a kavicsfelverődésektől és az apró karcoktól, miközben megőrzi az autó eredeti megjelenését."
       },
       {
-        "src": "gallery-ppf-dodge.jpeg",
-        "alt": "PPF fóliával védett Dodge",
+        "src": "media/hero-bmw.jpeg",
+        "alt": "Sötétkék BMW elölről, háromnegyedes nézetben",
         "eyebrow": "PPF FÓLIA · MEGVALÓSÍTÁS",
         "title": "VÉDETT FELÜLET",
         "text": "A gondosan felhelyezett fólia a mindennapi használatnál is segít megóvni az autó felületét."
@@ -18,15 +18,15 @@
     ],
     "sk": [
       {
-        "src": "gallery-ppf-mustang.jpeg",
-        "alt": "Ford Mustang po aplikácii PPF fólie",
-        "eyebrow": "PPF OCHRANA · DETAIL",
-        "title": "VIDITEĽNÁ OCHRANA",
-        "text": "Ochranná fólia pomáha zachovať hodnotu laku a zároveň zvýrazní jedinečný matný charakter Mustangu."
+        "src": "media/hero-volvo.jpeg",
+        "alt": "Biele Volvo spredu v Autofólie DS",
+        "eyebrow": "PPF OCHRANA LAKU",
+        "title": "ČÍRA OCHRANNÁ FÓLIA",
+        "text": "PPF fólia pomáha chrániť lak pred odletujúcimi kamienkami a drobnými škrabancami a zachováva pôvodný vzhľad vozidla."
       },
       {
-        "src": "gallery-ppf-dodge.jpeg",
-        "alt": "Dodge chránený PPF fóliou",
+        "src": "media/hero-bmw.jpeg",
+        "alt": "Tmavomodré BMW spredu a zboku",
         "eyebrow": "PPF FÓLIA · REALIZÁCIA",
         "title": "CHRÁNENÝ POVRCH",
         "text": "Precízne aplikovaná fólia pomáha chrániť povrch auta aj pri každodennom používaní."

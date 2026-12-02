@@ -212,18 +212,74 @@ function appendField(parent, label, value, update) {
 }
 
 function drawText(file, path) {
-  const fields = node('div', null, { class: 'fields' });
+  const fields = node('div', null, { class: 'text-sections' });
+  const sections = new Map();
+  const comparisons = new Map();
+  const originals = file.textOriginals ??= new WeakMap();
+  const readable = element => {
+    const copy = element.cloneNode(true);
+    for (const br of copy.querySelectorAll('br')) br.replaceWith(' ');
+    return copy.textContent.trim().replace(/\s+/g, ' ');
+  };
+  const sectionName = element => {
+    if (element.matches('header, .topbar')) return 'Hlavička a menu';
+    if (element.matches('footer, .footer')) return 'Pätička';
+    if (element.matches('.location-strip')) return 'Adresa';
+    const heading = element.querySelector('h1, h2, h3');
+    return heading ? readable(heading) : 'Obsah stránky';
+  };
+  function group(key, label) {
+    if (sections.has(key)) return sections.get(key);
+    const details = node('details', null, { class: 'text-section' });
+    const summary = node('summary', label);
+    const body = node('div', null, { class: 'fields' });
+    details.append(summary, body);
+    fields.append(details);
+    const section = { details, summary, body, rows: [] };
+    sections.set(key, section);
+    return section;
+  }
+  function field(section, label, value, context, read, write) {
+    if (!originals.has(context)) originals.set(context, read());
+    const row = node('div', null, { class: 'text-entry' });
+    const comparison = node('div', null, { class: 'text-comparison' });
+    const before = node('div');
+    const after = node('div');
+    before.append(node('strong', 'Pôvodne'), node('p', originals.get(context)));
+    const draft = node('p', read());
+    after.append(node('strong', 'Po úprave'), draft);
+    comparison.append(before, after);
+    if (!comparisons.has(context)) comparisons.set(context, []);
+    comparisons.get(context).push(draft);
+    appendField(row, label, value, v => {
+      write(v);
+      for (const preview of comparisons.get(context)) preview.textContent = read();
+      changed(path);
+    });
+    row.append(comparison);
+    section.rows.push(row);
+    section.body.append(row);
+  }
   const search = node('input', null, { type: 'search', placeholder: 'Hľadať v aktuálnom texte', 'aria-label': 'Hľadať v texte' });
   search.oninput = () => {
-    for (const row of fields.children) row.hidden = !row.querySelector('textarea').value.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase());
+    const query = search.value.trim().toLocaleLowerCase();
+    for (const { details, summary, rows } of sections.values()) {
+      const sectionMatches = summary.textContent.toLocaleLowerCase().includes(query);
+      for (const row of rows) {
+        row.hidden = !sectionMatches && ![row.textContent, row.querySelector('textarea').value].some(value => value.toLocaleLowerCase().includes(query));
+      }
+      details.hidden = rows.every(row => row.hidden);
+      if (query && !details.hidden) details.open = true;
+    }
   };
   const filter = node('div', null, { class: 'filters' });
   filter.append(search);
-  editor.append(node('p', 'Upravujete aktuálne texty webu. Formátované vety môžu byť rozdelené do viacerých polí. Ceny fólií sú na karte Ceny.'), filter, fields);
+  editor.append(node('p', 'Otvorte časť stránky alebo vyhľadajte konkrétny text. Pri každej úprave uvidíte pôvodné znenie aj náhľad celého odseku. Ceny fólií nájdete na karte Ceny.'), filter, fields);
   const body = file.data.body;
-  appendField(fields, 'Titulok stránky', file.data.title, v => { file.data.title = v; changed(path); });
+  const settings = group(file.data.head, 'Titulok a popis pre vyhľadávače');
+  field(settings, 'Titulok stránky', file.data.title, file.data.head, () => file.data.title, v => { file.data.title = v; });
   const description = file.data.querySelector('meta[name="description"]');
-  if (description) appendField(fields, 'Popis pre vyhľadávače', description.content, v => { description.content = v; changed(path); });
+  if (description) field(settings, 'Popis pre vyhľadávače', description.content, description, () => description.content, v => { description.content = v; });
   const walk = file.data.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
     acceptNode(text) {
       const el = text.parentElement;
@@ -235,8 +291,13 @@ function drawText(file, path) {
   while (walk.nextNode()) elements.push(walk.currentNode);
   elements.forEach(t => {
     const whitespaceBefore = t.data.match(/^\s*/)[0], whitespaceAfter = t.data.match(/\s*$/)[0];
-    const heading = t.parentElement.closest('h1,h2,h3,h4');
-    appendField(fields, heading ? 'Nadpis' : 'Text', t.data.trim(), v => { t.data = whitespaceBefore + v + whitespaceAfter; changed(path); });
+    const el = t.parentElement;
+    const section = el.closest('section, header, footer, main, .topbar, .footer') || body;
+    const context = el.closest('h1,h2,h3,h4,p,li,a,button,dd,dt,th,td') || el;
+    let label = 'Text';
+    if (context.matches('h1,h2,h3,h4')) label = 'Nadpis';
+    if (context.matches('a,button')) label = 'Text odkazu alebo tlačidla';
+    field(group(section, sectionName(section)), label, t.data.trim(), context, () => readable(context), v => { t.data = whitespaceBefore + v + whitespaceAfter; });
   });
 }
 

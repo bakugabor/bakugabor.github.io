@@ -6,13 +6,13 @@
   const heroSlides = isHungarian
     ? [
         { src: 'media/mustang-matte.jpg', alt: 'Matt védőfóliás Ford Mustang az Autofólie DS-től', eyebrow: 'MATT VÉDŐFÓLIA · FORD MUSTANG', title: 'PPF FÓLIA', text: 'Ford Mustang matt védőfólia alkalmazása után. Az új felület karaktert ad az autónak, és közben védi a fényezést a mindennapi sérülésektől.' },
-        { src: 'gallery-ppf-mustang.jpeg', alt: 'Ford Mustang PPF fólia alkalmazása után', eyebrow: 'PPF VÉDELEM · RÉSZLET', title: 'LÁTHATÓ VÉDELEM', text: 'A védőfólia megőrzi a fényezés értékét, miközben a Mustang egyedi, matt karakterét is kiemeli.' },
-        { src: 'gallery-ppf-dodge.jpeg', alt: 'PPF fóliával védett Dodge', eyebrow: 'PPF FÓLIA · MEGVALÓSÍTÁS', title: 'VÉDETT FELÜLET', text: 'A gondosan felhelyezett fólia a mindennapi használatnál is segít megóvni az autó felületét.' }
+        { src: 'media/hero-volvo.jpeg', alt: 'Fehér Volvo szemből az Autofólie DS-nél', eyebrow: 'PPF FÉNYEZÉSVÉDELEM', title: 'ÁTLÁTSZÓ VÉDŐFÓLIA', text: 'A PPF fólia segít óvni a fényezést a kavicsfelverődésektől és az apró karcoktól, miközben megőrzi az autó eredeti megjelenését.' },
+        { src: 'media/hero-bmw.jpeg', alt: 'Sötétkék BMW elölről, háromnegyedes nézetben', eyebrow: 'PPF FÓLIA · MEGVALÓSÍTÁS', title: 'VÉDETT FELÜLET', text: 'A gondosan felhelyezett fólia a mindennapi használatnál is segít megóvni az autó felületét.' }
       ]
     : [
         { src: 'media/mustang-matte.jpg', alt: 'Ford Mustang s matnou ochrannou fóliou od Autofólie DS', eyebrow: 'MATNÁ OCHRANNÁ FÓLIA · FORD MUSTANG', title: 'PPF FÓLIE', text: 'Ford Mustang po aplikácii matnej ochrannej fólie. Povrch mení charakter auta a zároveň chráni lak pred každodenným poškodením.' },
-        { src: 'gallery-ppf-mustang.jpeg', alt: 'Ford Mustang po aplikácii PPF fólie', eyebrow: 'PPF OCHRANA · DETAIL', title: 'VIDITEĽNÁ OCHRANA', text: 'Ochranná fólia pomáha zachovať hodnotu laku a zároveň zvýrazní jedinečný matný charakter Mustangu.' },
-        { src: 'gallery-ppf-dodge.jpeg', alt: 'Dodge chránený PPF fóliou', eyebrow: 'PPF FÓLIA · REALIZÁCIA', title: 'CHRÁNENÝ POVRCH', text: 'Precízne aplikovaná fólia pomáha chrániť povrch auta aj pri každodennom používaní.' }
+        { src: 'media/hero-volvo.jpeg', alt: 'Biele Volvo spredu v Autofólie DS', eyebrow: 'PPF OCHRANA LAKU', title: 'ČÍRA OCHRANNÁ FÓLIA', text: 'PPF fólia pomáha chrániť lak pred odletujúcimi kamienkami a drobnými škrabancami a zachováva pôvodný vzhľad vozidla.' },
+        { src: 'media/hero-bmw.jpeg', alt: 'Tmavomodré BMW spredu a zboku', eyebrow: 'PPF FÓLIA · REALIZÁCIA', title: 'CHRÁNENÝ POVRCH', text: 'Precízne aplikovaná fólia pomáha chrániť povrch auta aj pri každodennom používaní.' }
       ];
 
   let galleryPhotos = [

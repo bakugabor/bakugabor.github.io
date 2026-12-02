@@ -35,3 +35,51 @@
   text-decoration: none;
 }
 .home-promotion a { background: #ff6634; color: #15181b; border-color: #ff6634; }
+.project-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  width: min(1320px, calc(100% - 64px));
+  margin: clamp(36px, 5vw, 72px) auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #171a1c;
+  color: #fff;
+  scroll-margin-top: 85px;
+}
+.project-spotlight > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  align-self: stretch;
+  object-fit: cover;
+  object-position: center;
+}
+.project-copy { align-self: center; padding: clamp(24px, 4vw, 52px); }
+.project-copy h2 { margin: 0 0 .45em; font-size: clamp(2rem, 3.4vw, 3.5rem); line-height: 1; letter-spacing: -.045em; }
+.project-copy p { margin: 0 0 .85rem; max-width: 39ch; color: #e0e1e0; font-size: 1rem; line-height: 1.55; }
+.project-copy .project-type { color: #ff8864; font-weight: 750; }
+.project-copy .project-warranty { border-left: 2px solid #ff8864; padding-left: .7rem; color: #fff; }
+.project-copy a { display: inline-block; margin-top: .55rem; padding: .65rem 1rem; border-radius: 5px; background: #ff7148; color: #181a1b; font-weight: 800; }
+.project-copy a:hover { background: #ff9a79; }
+.project-copy a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 780px) {
+  .project-spotlight { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  .hero .hero-controls {
+    display: flex;
+    top: 76px;
+    right: 16px;
+    bottom: auto;
+    gap: 5px;
+    border-radius: 8px;
+    background: rgba(18, 21, 22, .9);
+  }
+  .hero-controls button { min-width: 44px; min-height: 44px; }
+}
+.location-strip { min-height: 0; }
+.location-strip > img { height: clamp(350px, 26vw, 480px); object-position: center 54%; }
+.location-strip > div { align-content: center; padding-block: 36px; }
+@media (max-width: 780px) {
+  .location-strip > img { height: clamp(220px, 55vw, 320px); }
+  .location-strip > div { padding-block: 30px; }
+}
