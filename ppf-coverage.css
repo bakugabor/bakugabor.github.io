@@ -1,0 +1,56 @@
+.category-modern .ppf-coverage { padding: clamp(42px, 6vw, 88px) 0; scroll-margin-top: 85px; }
+.ppf-coverage .coverage-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 22px;
+  margin-bottom: 22px;
+}
+.ppf-coverage .coverage-heading .eyebrow { grid-column: 1 / -1; margin: 0; }
+.ppf-coverage .coverage-heading .eyebrow span { display: inline-block; vertical-align: middle; }
+.ppf-coverage .coverage-heading h2 {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+.ppf-coverage .coverage-legend { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; color: #43494b; font-size: .94rem; }
+.ppf-coverage .coverage-legend::before { content: ""; flex: 0 0 10px; height: 10px; border-radius: 2px; background: #d94a25; }
+.ppf-coverage .coverage-visual {
+  aspect-ratio: 1.72 / 1;
+  background: #17191c url("media/ppf-coverage-guide.png") 0 50% / 300% auto no-repeat;
+}
+.ppf-coverage .coverage-full { background-position: 50% 50%; }
+.ppf-coverage .coverage-selected { background-position: 100% 50%; }
+.ppf-coverage .options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 22px);
+  margin: 25px 0;
+}
+.ppf-coverage .options article { overflow: hidden; border: 1px solid #d4d3ce; border-radius: 16px; background: #fff; }
+.ppf-coverage .options h3 { margin: 16px 18px 6px; color: #141719; font-size: 1.2rem; }
+.ppf-coverage .options p, .ppf-coverage ul { margin: 0 18px 18px; color: #43494b; font-size: 1rem; line-height: 1.5; }
+.ppf-coverage .options ul { padding-left: 1.15em; }
+.ppf-coverage .options li::marker { color: #d94a25; }
+.ppf-coverage .options li + li { margin-top: 2px; }
+.ppf-coverage .coverage-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 18px;
+  border-left: 3px solid #f1562b;
+  border-radius: 8px;
+  background: #171a1c;
+}
+.ppf-coverage .coverage-bottom p { margin: 0; color: #f4f3ef; }
+.ppf-coverage .coverage-bottom strong { color: #ff9a79; }
+.ppf-coverage .coverage-bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 5px; color: #1b1411; font-weight: 750; text-decoration: none; }
+.ppf-coverage .coverage-bottom a:hover { background: #ff9778; }
+@media (max-width: 700px) {
+  .ppf-coverage .coverage-heading { grid-template-columns: 1fr; gap: 8px; }
+  .ppf-coverage .options { grid-template-columns: 1fr; }
+}
