@@ -19,7 +19,7 @@
 .ppf-coverage .coverage-legend::before { content: ""; flex: 0 0 10px; height: 10px; border-radius: 2px; background: #d94a25; }
 .ppf-coverage .coverage-visual {
   aspect-ratio: 1.72 / 1;
-  background: #17191c url("media/ppf-coverage-guide.png") 0 50% / 300% auto no-repeat;
+  background: #17191c url("media/ppf-coverage-guide.jpg") 0 50% / 300% auto no-repeat;
 }
 .ppf-coverage .coverage-full { background-position: 50% 50%; }
 .ppf-coverage .coverage-selected { background-position: 100% 50%; }

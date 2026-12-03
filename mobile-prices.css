@@ -1,0 +1,48 @@
+@media (max-width: 900px) {
+  /* Keep all film prices visible at the same time, without horizontal scrolling. */
+  .category-modern .price-table-wrap { overflow: visible; }
+  .price-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .price-table th, .price-table td {
+    padding: 13px 4px;
+    overflow-wrap: anywhere;
+    font-size: clamp(.76rem, 3.5vw, .9rem);
+  }
+  .price-table th:first-child { width: 23%; }
+  .price-table thead th { vertical-align: top; font-size: clamp(.68rem, 3.2vw, .9rem); }
+  .price-table thead small { font-size: .7rem; }
+  .price-table td { font-size: clamp(.85rem, 3.8vw, 1.05rem); }
+
+  /* Each seat-cover collection shows all six prices as two rows of three cells. */
+  .price-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .price-grid > * {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 5px;
+    font-size: .9rem;
+    white-space: normal;
+  }
+  .price-grid .head { display: none; }
+  .price-grid .label:not(.head) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 12px 10px;
+    background: #22262b;
+    overflow-wrap: anywhere;
+  }
+  .price-grid .label.highlight { background: #29170e; }
+  .price-grid > [data-seat]::before {
+    content: attr(data-seat);
+    display: block;
+    margin-bottom: 4px;
+    color: #b7bbc1;
+    font-size: .75rem;
+    font-weight: 400;
+  }
+}

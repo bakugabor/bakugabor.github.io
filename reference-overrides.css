@@ -64,7 +64,8 @@
 .project-copy a:hover { background: #ff9a79; }
 .project-copy a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-width: 780px) {
-  .project-spotlight { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  .project-spotlight { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); }
+  .project-copy h2 { overflow-wrap: anywhere; }
   .hero .hero-controls {
     display: flex;
     top: 76px;
@@ -82,4 +83,18 @@
 @media (max-width: 780px) {
   .location-strip > img { height: clamp(220px, 55vw, 320px); }
   .location-strip > div { padding-block: 30px; }
+  .offer > h2 {
+    font-size: clamp(1.9rem, 10.4vw, 4.7rem);
+    letter-spacing: -.055em;
+    line-height: .96;
+    overflow-wrap: anywhere;
+  }
+  .visit-materials { right: 12px; }
+  .visit { grid-template-columns: minmax(0, 1fr); }
+  .visit h2 {
+    font-size: clamp(2.2rem, 11vw, 3.8rem);
+    letter-spacing: -.055em;
+    line-height: .96;
+    overflow-wrap: anywhere;
+  }
 }
