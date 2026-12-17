@@ -2,6 +2,11 @@
   document.querySelectorAll('a[href*="WrapMonkeyDS"]').forEach((link) => {
     link.href = link.href.includes('m.me/') ? 'https://m.me/AutoFolieDS' : 'https://www.facebook.com/AutoFolieDS';
   });
+  const photos = window.AutoFoliePhotos;
+  const showImage = (image, source, options) => {
+    if (photos) photos.setImage(image, source, options);
+    else image.src = source;
+  };
   const isHungarian = document.documentElement.lang === 'hu';
   const heroSlides = isHungarian
     ? [
@@ -31,9 +36,11 @@
   ];
 
   const hero = document.querySelector('.hero');
-  const heroImage = hero?.querySelector(':scope > img');
+  const heroImage = hero?.querySelector(':scope > picture > img, :scope > img');
+  const heroMobileSource = hero?.querySelector(':scope > picture > source');
+  const mobileSrcset = heroMobileSource?.getAttribute('srcset');
   const heroEyebrow = hero?.querySelector('.hero-copy > p');
-  const heroTitle = hero?.querySelector('.hero-copy h1');
+  const heroTitle = hero?.querySelector('.hero-copy .slide-title') || hero?.querySelector('.hero-copy h1');
   const heroText = hero?.querySelector('.hero-copy > span');
   const heroCount = hero?.querySelector('.hero-count');
   const heroInfo = hero?.querySelector('.hero-copy a:first-child');
@@ -41,7 +48,8 @@
   const heroNote = hero?.querySelector('.hero-copy small');
   if (heroImage && heroEyebrow && heroTitle && heroText) {
     heroSlides[0] = {
-      src: heroImage.getAttribute('src'), alt: heroImage.alt,
+      src: heroImage.dataset.originalSrc || heroImage.getAttribute('src'), alt: heroImage.alt,
+      variants: JSON.parse(heroImage.dataset.imageVariants || 'null'),
       eyebrow: heroEyebrow.textContent, title: heroTitle.textContent, text: heroText.textContent,
       info: heroInfo?.textContent, offer: heroOffer?.textContent, note: heroNote?.textContent
     };
@@ -51,7 +59,14 @@
   const showHero = (nextIndex) => {
     heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
     const slide = heroSlides[heroIndex];
-    if (heroImage) { heroImage.src = slide.src; heroImage.alt = slide.alt; }
+    if (heroMobileSource && mobileSrcset) {
+      if (heroIndex === 0) heroMobileSource.setAttribute('srcset', mobileSrcset);
+      else heroMobileSource.removeAttribute('srcset');
+    }
+    if (heroImage) {
+      showImage(heroImage, slide.src, { sizes: '100vw', variants: slide.variants });
+      heroImage.alt = slide.alt;
+    }
     if (heroEyebrow) heroEyebrow.textContent = slide.eyebrow;
     if (heroTitle) heroTitle.textContent = slide.title;
     if (heroText) heroText.textContent = slide.text;
@@ -71,8 +86,11 @@
 
   const showGalleryPhoto = (nextIndex) => {
     galleryIndex = (nextIndex + galleryPhotos.length) % galleryPhotos.length;
-    const [src, alt] = galleryPhotos[galleryIndex];
-    if (dialogImage) { dialogImage.src = src; dialogImage.alt = alt; }
+    const [src, alt, variants] = galleryPhotos[galleryIndex];
+    if (dialogImage) {
+      showImage(dialogImage, src, { sizes: '(max-width: 760px) 100vw, 1080px', variants });
+      dialogImage.alt = alt;
+    }
     if (dialogCount) dialogCount.textContent = `${galleryIndex + 1} / ${galleryPhotos.length}`;
   };
 
@@ -132,14 +150,19 @@
     .then(res => res.ok ? res.json() : null)
     .then(data => {
       if (!Array.isArray(data?.home)) return;
-      galleryPhotos = data.home.map(entry => [entry.image, entry[galleryLang] || (isHungarian ? 'Galériakép' : 'Fotografia z galérie')]);
+      galleryPhotos = data.home.map(entry => [entry.image, entry[galleryLang] || (isHungarian ? 'Galériakép' : 'Fotografia z galérie'), entry.variants]);
       thumbnails.forEach((item, index) => {
         const photo = galleryPhotos[index];
         item.hidden = !photo;
         item.style.display = photo ? '' : 'none';
         if (!photo) return;
         const img = item.querySelector('img');
-        [img.src, img.alt] = photo;
+        const [source, alt, variants] = photo;
+        img.alt = alt;
+        const original = img.dataset.originalSrc || img.getAttribute('src');
+        if (new URL(original, location.href).pathname !== new URL(source, location.href).pathname) {
+          showImage(img, source, { sizes: '(max-width: 650px) 94vw, (max-width: 950px) 48vw, 430px', maxWidth: 1280, variants });
+        }
       });
       const all = document.querySelector('.gallery-open-all');
       if (all) all.style.display = galleryPhotos.length ? '' : 'none';

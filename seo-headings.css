@@ -1,0 +1,17 @@
+
+.category-wrap .service-hero h1, .contact-hero h1, .category-covers .hero h1 {
+  overflow-wrap: anywhere;
+}
+.category-covers .hero h1 {
+  font-size: clamp(2.4rem, 6.1vw, 5rem);
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.category-covers .hero h1 em { font-style: normal; color: var(--orange); }
+@media (max-width: 760px) {
+  .category-wrap .service-hero h1, .contact-hero h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    letter-spacing: -.06em;
+    line-height: .95;
+  }
+}

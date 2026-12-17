@@ -1,0 +1,66 @@
+
+.hero-copy .home-page-title {
+  margin: 0 0 .45rem;
+  color: #fff;
+  font-size: clamp(.8rem, 1.4vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.location-strip .location-service-area {
+  max-width: 34ch;
+  margin-top: .8rem;
+  color: #eee;
+  font-size: .85rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.google-reviews {
+  width: min(calc(100% - 32px), 1180px);
+  margin: clamp(32px, 6vw, 80px) auto;
+  padding: clamp(20px, 4vw, 42px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 34px;
+  align-items: center;
+  justify-content: space-between;
+  background: #171a1b;
+  color: #fff;
+  border-left: 3px solid var(--orange);
+}
+.google-reviews h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+.google-reviews p { margin: 0; color: #dedede; }
+.google-reviews a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .65rem 1rem;
+  border: 1px solid #fff;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.google-reviews a:hover, .google-reviews a:focus-visible { background: #fff; color: #171a1b; }
+@media (max-width: 780px) {
+  html[lang="hu"] .contact { grid-template-columns: minmax(0, 1fr); }
+  html[lang="hu"] .contact > div { min-width: 0; }
+  html[lang="hu"] .contact .social-links { flex-wrap: wrap; }
+  html[lang="hu"] .contact h2, html[lang="hu"] .contact small,
+  .location-strip h2 { overflow-wrap: anywhere; }
+}
+
+
+.google-review-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.google-reviews .google-review-write {
+  background: #ff7148;
+  border-color: #ff7148;
+  color: #141719;
+}
+.google-reviews .google-review-write:hover,
+.google-reviews .google-review-write:focus-visible { background: #fff; border-color: #fff; }

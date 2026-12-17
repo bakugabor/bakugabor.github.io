@@ -7,6 +7,11 @@
   const category = categories[page];
   if (!category) return;
   const lang = document.documentElement.lang === 'hu' ? 'hu' : 'sk';
+  const photos = window.AutoFoliePhotos;
+  const showImage = (image, source, options) => {
+    if (photos) photos.setImage(image, source, options);
+    else image.src = source;
+  };
   const oldGallery = category === 'seats' ? document.querySelector('.gallery') : null;
   const make = (tag, className, value) => {
     const el = document.createElement(tag);
@@ -20,10 +25,6 @@
       const entries = data?.[category];
       if (!Array.isArray(entries)) return;
       if (!entries.length) { if (oldGallery) oldGallery.hidden = true; return; }
-      const css = make('link');
-      css.rel = 'stylesheet';
-      css.href = '/managed-gallery.css';
-      document.head.append(css);
       const name = lang === 'hu' ? 'Galéria' : 'Galéria realizácií';
       const container = make('section', 'managed-gallery');
       const title = make('h2', '', name);
@@ -38,7 +39,7 @@
       const show = next => {
         index = (next + entries.length) % entries.length;
         const entry = entries[index];
-        full.src = entry.image;
+        showImage(full, entry.image, { sizes: '(max-width: 760px) 94vw, 1000px', variants: entry.variants });
         full.alt = entry[lang] || name;
         count.textContent = (index + 1) + ' / ' + entries.length;
       };
@@ -62,9 +63,10 @@
           const position = visible + i;
           const button = control('', () => { show(position); dialog.showModal(); });
           const image = make('img');
-          image.src = entry.image;
-          image.alt = entry[lang] || name + ' ' + (position + 1);
           image.loading = 'lazy';
+          image.decoding = 'async';
+          showImage(image, entry.image, { sizes: '(max-width: 480px) 47vw, (max-width: 760px) 32vw, 280px', maxWidth: 960, variants: entry.variants });
+          image.alt = entry[lang] || name + ' ' + (position + 1);
           button.append(image);
           grid.append(button);
         }

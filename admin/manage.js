@@ -94,34 +94,32 @@ function button(text, fn, label = text) {
   return el;
 }
 
-function toJpeg(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    image.onerror = () => { URL.revokeObjectURL(url); reject(Error(file.name)); };
-    image.onload = () => {
-      try {
-        const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
-        const canvas = node('canvas');
-        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-        canvas.toBlob(blob => blob ? resolve(blob) : reject(Error(file.name)), 'image/jpeg', 0.86);
-      } catch { reject(Error(file.name)); }
-      finally { URL.revokeObjectURL(url); }
-    };
-    image.src = url;
-  });
-}
-
 async function prepareImage(file) {
-  const blob = await toJpeg(file);
-  const image = '/uploads/' + crypto.randomUUID() + '.jpg';
-  pending.set(image, { blob, url: URL.createObjectURL(blob) });
-  return image;
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  image.src = url;
+  try {
+    await image.decode();
+    const scale = Math.min(1, 2560 / Math.max(image.naturalWidth, image.naturalHeight));
+    const width = Math.max(1, Math.round(image.naturalWidth * scale));
+    const height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const widths = [480, 960].filter(size => size < width).concat(width);
+    const id = crypto.randomUUID();
+    const canvas = node('canvas');
+    const files = [];
+    for (const size of widths) {
+      canvas.width = size;
+      canvas.height = Math.max(1, Math.round(height * size / width));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.86));
+      if (!blob) throw Error(file.name);
+      const extension = blob.type === 'image/webp' ? 'webp' : 'png';
+      files.push({ path: '/uploads/' + id + '-' + size + '.' + extension, size, blob });
+    }
+    const src = files.at(-1).path;
+    pending.set(src, { files, url: URL.createObjectURL(files[0].blob) });
+    return { src, variants: [width, height, files.map(({ size, path }) => [size, path])] };
+  } finally { URL.revokeObjectURL(url); }
 }
 
 function discardPending(image) {
@@ -132,6 +130,7 @@ function discardPending(image) {
 
 function drawGallery(file) {
   const list = file.data[galleryKey] ||= [];
+  const thumbnail = ({ image, variants }) => pending.get(image)?.url || window.AutoFoliePhotos?.preview(image, variants) || image;
   const filters = node('div', null, { class: 'filters' });
   filters.append(select('Galéria', Object.fromEntries(Object.entries(groups).map(([k, [title]]) => [k, title])), galleryKey, v => { galleryKey = v; }));
   const label = node('label', 'Vybrať fotografie', { class: 'upload' });
@@ -147,7 +146,8 @@ function drawGallery(file) {
       for (const [index, raw] of chosen.entries()) {
         status.textContent = 'Príprava fotografií (' + (index + 1) + '/' + chosen.length + ')';
         try {
-          added.push({ image: await prepareImage(raw) });
+          const { src, variants } = await prepareImage(raw);
+          added.push({ image: src, variants });
         } catch { rejected.push(raw.name); }
       }
       if (added.length) { list.unshift(...added); changed(galleryPath); }
@@ -165,7 +165,7 @@ function drawGallery(file) {
   let dragged = null;
   list.forEach((entry, i) => {
     const row = node('li', null, { draggable: 'true' });
-    const image = node('img', null, { src: pending.get(entry.image)?.url || entry.image, alt: entry.sk || 'Fotografia ' + (i + 1), loading: 'lazy' });
+    const image = node('img', null, { src: thumbnail(entry), alt: entry.sk || 'Fotografia ' + (i + 1), loading: 'lazy' });
     const controls = node('div', null, { class: 'actions' });
     const place = node('input', null, { type: 'number', min: '1', max: list.length, value: i + 1, 'aria-label': 'Pozícia fotografie ' + (i + 1) });
     place.onchange = () => { if (!move(i, Number(place.value) - 1)) place.value = i + 1; };
@@ -184,7 +184,17 @@ function drawGallery(file) {
     row.ondragend = () => { dragged = null; };
     row.ondragover = event => { if (dragged !== null) event.preventDefault(); };
     row.ondrop = event => { event.preventDefault(); if (dragged !== null) move(dragged, i); };
-    row.append(image, controls);
+    const alternatives = node('div', null, { class: 'gallery-alternatives' });
+    for (const [language, label] of [['sk', 'Alternatívny text (SK)'], ['hu', 'Alternatívny text (HU)']]) {
+      appendField(alternatives, label, entry[language] || '', value => {
+        entry[language] = value;
+        if (language === 'sk') image.alt = value;
+        changed(galleryPath);
+      });
+    }
+    const details = node('div', null, { class: 'gallery-photo-details' });
+    details.append(controls, alternatives);
+    row.append(image, details);
     grid.append(row);
   });
   editor.append(list.length ? grid : node('p', 'Galéria je zatiaľ prázdna.'));
@@ -310,11 +320,12 @@ function languagePanel(language) {
 function drawHero(file, path, language, panel) {
   const isFirst = slideNumber === '1';
   const hero = isFirst ? file.data.querySelector('.hero') : null;
-  const image = hero?.querySelector(':scope > img');
+  const image = hero?.querySelector(':scope > picture > img, :scope > img');
   const slide = isFirst ? null : file.data.slides[language][Number(slideNumber) - 2];
-  const src = isFirst ? image.getAttribute('src') : slide.src;
+  const src = isFirst ? image.dataset.originalSrc || image.getAttribute('src') : slide.src;
   const localSrc = src.startsWith('/') ? src : '/' + src;
-  const preview = node('img', null, { class: 'hero-preview', src: pending.get(localSrc)?.url || localSrc, alt: '' });
+  const variants = isFirst ? JSON.parse(image.dataset.imageVariants || 'null') : slide.variants;
+  const preview = node('img', null, { class: 'hero-preview', src: pending.get(localSrc)?.url || window.AutoFoliePhotos?.preview(localSrc, variants) || localSrc, alt: '' });
   const upload = node('label', 'Vymeniť obrázok', { class: 'upload' });
   const input = node('input', null, { type: 'file', accept: 'image/*', 'aria-label': 'Vymeniť obrázok snímky' });
   upload.append(input);
@@ -322,12 +333,16 @@ function drawHero(file, path, language, panel) {
     if (!input.files[0]) return;
     setBusy(true);
     try {
-      const newSrc = await prepareImage(input.files[0]);
+      const { src: newSrc, variants: newVariants } = await prepareImage(input.files[0]);
       if (isFirst) {
-        image.setAttribute('src', newSrc);
-        image.removeAttribute('srcset');
-        image.removeAttribute('sizes');
-      } else slide.src = newSrc;
+        image.parentElement.querySelector('source')?.remove();
+        image.removeAttribute('data-original-src');
+        image.dataset.imageVariants = JSON.stringify(newVariants);
+        window.AutoFoliePhotos.setImage(image, newSrc, { variants: newVariants });
+      } else {
+        slide.src = newSrc;
+        slide.variants = newVariants;
+      }
       discardPending(localSrc);
       changed(path);
     } catch { status.textContent = 'Tento obrázok sa nepodarilo otvoriť. Skúste formát JPG.'; }
@@ -336,14 +351,15 @@ function drawHero(file, path, language, panel) {
   const fields = node('div', null, { class: 'fields' });
   for (const [key, title, selector] of [
     ['eyebrow', 'Riadok nad nadpisom', '.hero-copy > p'],
-    ['title', 'Hlavný nadpis', '.hero-copy h1'],
+    ['title', 'Nadpis snímky', '.hero-copy .slide-title'],
     ['text', 'Opis', '.hero-copy > span'],
-    ['alt', 'Alternatívny text obrázka', ':scope > img'],
+    ['alt', 'Alternatívny text obrázka', ':scope > picture > img, :scope > img'],
     ['info', 'Tlačidlo s informáciami', '.hero-copy a:first-child'],
     ['offer', 'Tlačidlo s ponukou', '.hero-copy a:nth-child(2)'],
     ['note', 'Spodný riadok', '.hero-copy small']
   ]) {
-    const el = (hero || files.get(localizedPath('index', language)).data.querySelector('.hero')).querySelector(selector);
+    const slideHero = hero || files.get(localizedPath('index', language)).data.querySelector('.hero');
+    const el = slideHero.querySelector(selector) || (key === 'title' ? slideHero.querySelector('.hero-copy h1') : null);
     const value = isFirst ? (key === 'alt' ? el.alt : el.textContent) : (slide[key] ?? el.textContent);
     appendField(fields, title, value, v => {
       if (!isFirst) slide[key] = v;
@@ -466,14 +482,14 @@ async function publish() {
       const content = path.endsWith('.json') ? JSON.stringify(data, null, 2) + '\n' : '<!doctype html>\n' + data.documentElement.outerHTML + '\n';
       return { path, mode: '100644', type: 'blob', content };
     });
-    let uploaded = 0;
-    for (const [path, entry] of pending) {
-      status.textContent = 'Nahrávanie fotografií (' + ++uploaded + '/' + pending.size + ')';
+    const uploads = [...pending.values()].flatMap(entry => entry.files);
+    for (const [index, entry] of uploads.entries()) {
+      status.textContent = 'Nahrávanie fotografií (' + (index + 1) + '/' + uploads.length + ')';
       if (!entry.sha) {
         const blob = await api(repo + '/git/blobs', 'POST', { content: await base64(entry.blob), encoding: 'base64' });
         entry.sha = blob.sha;
       }
-      tree.push({ path: path.slice(1), mode: '100644', type: 'blob', sha: entry.sha });
+      tree.push({ path: entry.path.slice(1), mode: '100644', type: 'blob', sha: entry.sha });
     }
     status.textContent = 'Ukladá sa na GitHub…';
     const next = await api(repo + '/git/trees', 'POST', { base_tree: head.tree.sha, tree });
