@@ -1,5 +1,48 @@
 [
   {
+    "id": "ford-mustang-test-docasna-technicka-skuska",
+    "updated": "2026-12-18",
+    "vehicle": "Ford Mustang – test",
+    "service": "ppf",
+    "video": "",
+    "sk": {
+      "title": "Dočasná technická skúška",
+      "description": "Dočasná technická skúška správy webu s fotografiou existujúcej realizácie Ford Mustang.",
+      "material": ""
+    },
+    "hu": {
+      "title": "Ideiglenes technikai próba",
+      "description": "A weboldal kezelésének ideiglenes technikai próbája a meglévő Ford Mustang munkafotójával.",
+      "material": ""
+    },
+    "photos": [
+      {
+        "image": "/uploads/fc3a6f7e-49df-4e41-935f-f23ea4992d3c-2048.webp",
+        "variants": [
+          2048,
+          1536,
+          [
+            [
+              480,
+              "/uploads/fc3a6f7e-49df-4e41-935f-f23ea4992d3c-480.webp"
+            ],
+            [
+              960,
+              "/uploads/fc3a6f7e-49df-4e41-935f-f23ea4992d3c-960.webp"
+            ],
+            [
+              2048,
+              "/uploads/fc3a6f7e-49df-4e41-935f-f23ea4992d3c-2048.webp"
+            ]
+          ]
+        ],
+        "shareImage": "/uploads/fc3a6f7e-49df-4e41-935f-f23ea4992d3c-share.jpg",
+        "sk": "Matný Ford Mustang zozadu",
+        "hu": "Matt Ford Mustang hátulról"
+      }
+    ]
+  },
+  {
     "id": "ford-mustang-matna-ppf",
     "vehicle": "Ford Mustang",
     "service": "ppf",
