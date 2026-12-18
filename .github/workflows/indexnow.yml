@@ -1,0 +1,28 @@
+name: IndexNow after Pages publication
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - sitemap.xml
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for the public site and submit changed URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+          INDEXNOW_EVENT: ${{ github.event_name }}
+        run: python3 .github/scripts/indexnow.py --publish

@@ -53,3 +53,7 @@ button:disabled { opacity: .5; }
 .gallery-photo-details { min-width: 0; }
 .gallery-alternatives { display: grid; gap: .45rem; margin-top: .75rem; }
 .gallery-alternatives input { width: 100%; }
+
+.reference-photo {border:1px solid #444;padding:12px;margin:12px 0}.reference-photo img {width:min(360px,100%);height:auto}
+
+.reference-delete{margin-top:12px;border-color:#a32626;color:#a32626;scroll-margin-block:110px}

@@ -64,3 +64,5 @@
 }
 .google-reviews .google-review-write:hover,
 .google-reviews .google-review-write:focus-visible { background: #fff; border-color: #fff; }
+
+.reference-gallery-link {width:min(1180px,calc(100% - 32px));margin:24px auto 0;text-align:right}.reference-gallery-link a {display:inline-flex;padding:12px 16px;border:1px solid currentColor;font-weight:700;color:inherit}

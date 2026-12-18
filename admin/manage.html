@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>Autofólie DS · Správa webu</title>
-  <link rel="stylesheet" href="manage.css?v=3">
+  <link rel="stylesheet" href="manage.css?v=5">
   <script src="/photo-assets.js?v=2" defer></script>
-  <script src="manage.js?v=4" type="module"></script>
+  <script src="manage.js?v=7" type="module"></script>
 </head>
 <body>
   <header><strong>AUTOFÓLIE <span>DS</span> <small>Správa webu</small></strong><button id="logout" hidden>Odhlásiť sa</button></header>
@@ -20,6 +20,7 @@
     </section>
     <section id="workspace" hidden>
       <nav aria-label="Editor">
+        <button data-tab="references" aria-pressed="false">Referencie</button>
         <button data-tab="gallery" aria-pressed="true">Galérie</button>
         <button data-tab="hero" aria-pressed="false">Úvodné snímky</button>
         <button data-tab="promo" aria-pressed="false">Akciové okno</button>

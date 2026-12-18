@@ -1,5 +1,12 @@
+import { generateReferences, referencePaths, isReferenceId, updateServiceReferenceLinks, updateSitemapDates, services as referenceServices } from '/reference-builder.js?v=3';
+if (window.top !== window.self) {
+  document.getElementById('login').textContent = 'Správu webu otvorte v samostatnej karte.';
+  throw Error('Admin cannot run in an embedded frame.');
+}
 const repo = '/repos/bakugabor/bakugabor.github.io';
 const worker = 'https://autofolieds-cms-auth.bakugabor.workers.dev';
+const referencesPath = 'content/references.json';
+let referenceId = '';
 const galleryPath = 'content/gallery.json';
 const pricesPath = 'content/price-editor.json';
 const extrasPath = 'content/homepage-extras.json';
@@ -12,7 +19,7 @@ const groups = {
   seats: ['Autopoťahy', 'autopotahy'], building: ['Okenné fólie na budovy', 'folie-na-budovy'],
   lights: ['Fólie na svetlá', 'folie-na-svetla']
 };
-const pages = { ...groups, seatPrice: ['Cenník autopoťahov', 'autopotahy-cennik'], contact: ['Kontakt', 'kontakt'], privacy: ['Ochrana osobných údajov', 'ochrana-osobnych-udajov'], customer: ['Informácie pre zákazníkov · iba po slovensky', 'informacie-pre-zakaznikov'] };
+const pages = { ...groups, seatPrice: ['Cenník autopoťahov', 'autopotahy-cennik'], contact: ['Kontakt', 'kontakt'], privacy: ['Ochrana osobných údajov', 'ochrana-osobnych-udajov'], customer: ['Informácie pre zákazníkov', 'informacie-pre-zakaznikov'] };
 const labels = {
   rows: 'Cenník', extras: 'Doplnky', vehicles: 'Veľkosti vozidiel', details: 'Dechrome', items: 'Balíky',
   category: 'Kategória', hp: 'HP PRO', ceramic: 'NT Ceramic', baby: 'BabyGuard',
@@ -94,7 +101,7 @@ function button(text, fn, label = text) {
   return el;
 }
 
-async function prepareImage(file) {
+async function prepareImage(file, {share = false} = {}) {
   const url = URL.createObjectURL(file);
   const image = new Image();
   image.src = url;
@@ -117,6 +124,20 @@ async function prepareImage(file) {
       files.push({ path: '/uploads/' + id + '-' + size + '.' + extension, size, blob });
     }
     const src = files.at(-1).path;
+    let shareImage = '';
+    if (share) {
+      canvas.width = Math.min(width, 1200);
+      canvas.height = Math.max(1, Math.round(height * canvas.width / width));
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+      if (!blob || blob.type !== 'image/jpeg') throw Error('Fotografiu na zdieľanie sa nepodarilo vytvoriť.');
+      shareImage = '/uploads/' + id + '-share.jpg';
+      pending.set(src, { files: [...files, {path:shareImage,blob}], url:URL.createObjectURL(files[0].blob) });
+      return { src, shareImage, variants: [width,height,files.map(({size,path})=>[size,path])] };
+    }
     pending.set(src, { files, url: URL.createObjectURL(files[0].blob) });
     return { src, variants: [width, height, files.map(({ size, path }) => [size, path])] };
   } finally { URL.revokeObjectURL(url); }
@@ -201,7 +222,7 @@ function drawGallery(file) {
 }
 
 const localizedPath = (base, language = lang) => base + (language === 'hu' ? '-hu' : '') + '.html';
-const pagePath = () => localizedPath(pages[pageKey][1], pageKey === 'customer' ? 'sk' : lang);
+const pagePath = () => localizedPath(pages[pageKey][1], lang);
 const priceSelectors = [
   '.price-table-wrap tbody th', '.price-table-wrap tbody td', '.extras-grid article span', '.extras-grid article b',
   '.ppf-package .package-label', '.ppf-package h3', '.ppf-package .package-price',
@@ -293,7 +314,7 @@ function drawText(file, path) {
   const walk = file.data.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
     acceptNode(text) {
       const el = text.parentElement;
-      if (!/[\p{L}\p{N}€]/u.test(text.data) || el.closest('script, style, noscript, template, svg, dialog, [hidden], .hero-count, ' + priceSelectors)) return NodeFilter.FILTER_REJECT;
+      if (!/[\p{L}\p{N}€]/u.test(text.data) || el.closest('script, style, noscript, template, svg, dialog, [hidden], [data-reference-link], .hero-count, ' + priceSelectors)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -405,9 +426,76 @@ function drawPrices(file) {
   editor.append(fields);
 }
 
+function drawReferences(file) {
+  const entries = file.data;
+  editor.append(node('h1', 'Referencie'), node('p', 'Každá uložená referencia vytvorí slovenskú a maďarskú stránku a aktualizuje mapu webu.'));
+  editor.append(button('Pridať referenciu', () => {
+    const id = crypto.randomUUID();
+    entries.unshift({id, updated: new Date().toISOString().slice(0,10), vehicle: '', service: 'ppf', video: '', sk: {title:'',description:'',material:''}, hu: {title:'',description:'',material:''}, photos: []});
+    referenceId = id;
+    changed(referencesPath);
+    render();
+  }));
+  if (!entries.length) return;
+  if (!entries.some(e => e.id === referenceId)) referenceId = entries[0].id;
+  editor.append(select('Referencie', Object.fromEntries(entries.map(e=>[e.id,e.vehicle || 'Nová referencia'])), referenceId, v=>{referenceId=v;}));
+  const entry = entries.find(e=>e.id===referenceId);
+  const fields = node('div',null,{class:'fields'});
+  const touch = () => {entry.updated=new Date().toISOString().slice(0,10);changed(referencesPath);};
+  const edit = (object,key,value) => {object[key]=value;touch();};
+  appendField(fields,'Značka a model',entry.vehicle,v=>edit(entry,'vehicle',v));
+  fields.append(select('Služba',Object.fromEntries(Object.entries(referenceServices).map(([k,v])=>[k,v[0]])),entry.service,v=>edit(entry,'service',v)));
+  appendField(fields,'Odkaz na video (voliteľné)',entry.video || '',v=>edit(entry,'video',v));
+  const remove = button('Odstrániť referenciu', () => {
+    if (!confirm('Odstrániť túto referenciu v oboch jazykoch pri najbližšom uložení? Fotografie zostanú zachované.')) return;
+    for (const photo of entry.photos) discardPending(photo.image);
+    entries.splice(entries.indexOf(entry),1);
+    referenceId = '';
+    changed(referencesPath);
+    render();
+  });
+  remove.classList.add('reference-delete');
+  editor.append(remove,fields);
+  const pair=node('div',null,{class:'language-pair'});
+  for(const language of ['sk','hu']){
+    const panel=languagePanel(language);
+    const localized=node('div',null,{class:'fields'});
+    for(const [key,label] of [['title','Názov práce'],['description','Opis realizácie'],['material','Materiál (voliteľné)']])
+      appendField(localized,label,entry[language][key]||'',v=>edit(entry[language],key,v));
+    panel.append(localized);
+    pair.append(panel);
+  }
+  editor.append(pair,node('h2','Fotografie'));
+  const upload=node('input',null,{type:'file',multiple:'',accept:'image/*','aria-label':'Pridať fotografie referencie'});
+  upload.onchange=async()=>{
+    setBusy(true);
+    try {
+      for(const file of upload.files){
+        const {src,variants,shareImage}=await prepareImage(file,{share:true});
+        entry.photos.push({image:src,variants,shareImage,sk:'',hu:''});
+        touch();
+      }
+    } catch { status.textContent='Fotografiu sa nepodarilo spracovať.'; }
+    finally {setBusy(false);render();}
+  };
+  editor.append(upload);
+  entry.photos.forEach((photo,i)=>{
+    const row=node('div',null,{class:'fields reference-photo'});
+    row.append(node('img',null,{src:pending.get(photo.image)?.url||window.AutoFoliePhotos.preview(photo.image,photo.variants),alt:photo.sk||'',loading:'lazy'}));
+    for(const language of ['sk','hu'])appendField(row,language==='sk'?'Opis fotografie SK':'Opis fotografie HU',photo[language]||'',v=>edit(photo,language,v));
+    if(i>0)row.append(button('Použiť ako úvodnú fotografiu',()=>{entry.photos.splice(i,1);entry.photos.unshift(photo);touch();render();}));
+    row.append(button('Odstrániť z referencie',()=>{entry.photos.splice(i,1);discardPending(photo.image);touch();render();}));
+    editor.append(row);
+  });
+}
+
 async function render() {
   const current = ++drawId;
   editor.replaceChildren();
+  if (tab === 'references') {
+    try {const file=await readFile(referencesPath);if(current===drawId)drawReferences(file);}catch(error){if(current===drawId)editor.append(node('p',error.message));}
+    return;
+  }
   if (tab === 'hero' || tab === 'promo') {
     const filters = node('div', null, { class: 'filters' });
     if (tab === 'hero') filters.append(select('Snímka', { 1: 'Prvá snímka', 2: 'Druhá snímka', 3: 'Tretia snímka' }, slideNumber, v => { slideNumber = v; }));
@@ -477,11 +565,53 @@ async function publish() {
     const paths = [...dirty];
     const snapshots = await Promise.all(paths.map(path => api(repo + '/contents/' + path + '?ref=' + head.sha)));
     if (paths.some((path, i) => snapshots[i].sha !== files.get(path).sha)) throw Error('Súbor sa medzitým zmenil. Rozpracované úpravy zostali otvorené. Pred obnovením stránky si ich skopírujte.');
+    if (paths.includes(referencesPath)) {
+      const entries=files.get(referencesPath).data;
+      const used=new Set(entries.map(entry=>entry.id));
+      for(const entry of entries){
+        if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(entry.id)||!entry.vehicle.trim()||!entry.sk.title.trim())continue;
+        const slug=(entry.vehicle+' '+entry.sk.title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,95).replace(/-$/,'');
+        if(!slug)continue;
+        let id=slug,number=2;
+        while(used.has(id)||!isReferenceId(id))id=slug+'-'+number++;
+        used.add(id);
+        if(referenceId===entry.id)referenceId=id;
+        entry.id=id;
+      }
+    }
     const tree = paths.map(path => {
       const { data } = files.get(path);
       const content = path.endsWith('.json') ? JSON.stringify(data, null, 2) + '\n' : '<!doctype html>\n' + data.documentElement.outerHTML + '\n';
       return { path, mode: '100644', type: 'blob', content };
     });
+    if (paths.includes(referencesPath)) {
+      const map = await api(repo + '/contents/sitemap.xml?ref=' + head.sha);
+      const previous = JSON.parse(decode(snapshots[paths.indexOf(referencesPath)].content));
+      const entries = files.get(referencesPath).data;
+      const date = new Date().toISOString().slice(0,10);
+      const generated = generateReferences(entries, decode(map.content), date);
+      const changedServicePages = [];
+      for (const [path,content] of Object.entries(generated)) tree.push({path,mode:'100644',type:'blob',content});
+      for (const old of previous) {
+        if (!isReferenceId(old.id)) throw Error('Neplatný identifikátor existujúcej referencie.');
+        for (const path of referencePaths(old)) {
+          if (!Object.hasOwn(generated,path)) tree.push({path,mode:'100644',type:'blob',sha:null});
+        }
+      }
+      for (const [service,info] of Object.entries(referenceServices)) {
+        for (const language of ['sk','hu']) {
+          const path = localizedPath(info[2],language);
+          const edited = tree.find(item=>item.path===path);
+          const original = edited?.content ?? decode((await api(repo+'/contents/'+path+'?ref='+head.sha)).content);
+          const updated = updateServiceReferenceLinks(original,entries,service,language);
+          if (original!==updated) changedServicePages.push(path);
+          if (edited) edited.content=updated;
+          else if (original!==updated) tree.push({path,mode:'100644',type:'blob',content:updated});
+        }
+      }
+      const sitemapEntry = tree.find(item=>item.path==='sitemap.xml');
+      sitemapEntry.content=updateSitemapDates(sitemapEntry.content,changedServicePages,date);
+    }
     const uploads = [...pending.values()].flatMap(entry => entry.files);
     for (const [index, entry] of uploads.entries()) {
       status.textContent = 'Nahrávanie fotografií (' + (index + 1) + '/' + uploads.length + ')';
@@ -495,7 +625,7 @@ async function publish() {
     const next = await api(repo + '/git/trees', 'POST', { base_tree: head.tree.sha, tree });
     const commit = await api(repo + '/git/commits', 'POST', { tree: next.sha, parents: [head.sha], message: 'Aktualizácia obsahu webu' });
     await api(repo + '/git/refs/heads/main', 'PATCH', { sha: commit.sha, force: false });
-    for (const path of paths) files.delete(path);
+    for (const item of tree) files.delete(item.path);
     for (const entry of pending.values()) URL.revokeObjectURL(entry.url);
     pending.clear();
     dirty.clear();

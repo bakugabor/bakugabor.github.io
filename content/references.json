@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ford-mustang-matna-ppf",
+    "vehicle": "Ford Mustang",
+    "service": "ppf",
+    "video": "",
+    "sk": {
+      "title": "Matná ochranná PPF fólia",
+      "description": "Ford Mustang po aplikácii matnej ochrannej PPF fólie. Na fotografiách je viditeľný matný povrch a detaily prednej a zadnej časti vozidla.",
+      "material": ""
+    },
+    "hu": {
+      "title": "Matt PPF védőfólia",
+      "description": "Ford Mustang matt PPF védőfólia felhelyezése után. A fotókon a matt felület, valamint az autó első és hátsó részének részletei láthatók.",
+      "material": ""
+    },
+    "photos": [
+      {
+        "image": "/uploads/1793293418141-img_6134.jpeg",
+        "sk": "Zadné svetlá a matná karoséria čierneho Fordu Mustang",
+        "hu": "Fekete Ford Mustang hátsó lámpái és matt karosszériája",
+        "variants": [
+          4032,
+          3024,
+          [
+            [
+              360,
+              "/assets/optimized/1793293418141-img_6134-28083eadc2-360.webp"
+            ],
+            [
+              720,
+              "/assets/optimized/1793293418141-img_6134-28083eadc2-720.webp"
+            ],
+            [
+              1280,
+              "/assets/optimized/1793293418141-img_6134-28083eadc2-1280.webp"
+            ],
+            [
+              1920,
+              "/assets/optimized/1793293418141-img_6134-28083eadc2-1920.webp"
+            ]
+          ]
+        ],
+        "shareImage": "/assets/optimized/1793293418141-img_6134-share.jpg"
+      },
+      {
+        "image": "/uploads/1793293423793-joy_20261016_125540_090_photo.jpeg",
+        "sk": "Matný Ford Mustang pri pohľade zozadu a zboku",
+        "hu": "Matt Ford Mustang hátulról és oldalról",
+        "variants": [
+          4032,
+          2268,
+          [
+            [
+              360,
+              "/assets/optimized/1793293423793-joy_20261016_125540_090_photo-697dfda1e2-360.webp"
+            ],
+            [
+              720,
+              "/assets/optimized/1793293423793-joy_20261016_125540_090_photo-697dfda1e2-720.webp"
+            ],
+            [
+              1280,
+              "/assets/optimized/1793293423793-joy_20261016_125540_090_photo-697dfda1e2-1280.webp"
+            ],
+            [
+              1920,
+              "/assets/optimized/1793293423793-joy_20261016_125540_090_photo-697dfda1e2-1920.webp"
+            ]
+          ]
+        ],
+        "shareImage": "/assets/optimized/1793293423793-joy_20261016_125540_090_photo-share.jpg"
+      },
+      {
+        "image": "/uploads/1793293429213-joy_20261016_125356_786_photo.jpeg",
+        "sk": "Matný Ford Mustang spredu a zboku na slnku",
+        "hu": "Matt Ford Mustang elölről és oldalról napsütésben",
+        "variants": [
+          4032,
+          2268,
+          [
+            [
+              360,
+              "/assets/optimized/1793293429213-joy_20261016_125356_786_photo-a80b3602ef-360.webp"
+            ],
+            [
+              720,
+              "/assets/optimized/1793293429213-joy_20261016_125356_786_photo-a80b3602ef-720.webp"
+            ],
+            [
+              1280,
+              "/assets/optimized/1793293429213-joy_20261016_125356_786_photo-a80b3602ef-1280.webp"
+            ],
+            [
+              1920,
+              "/assets/optimized/1793293429213-joy_20261016_125356_786_photo-a80b3602ef-1920.webp"
+            ]
+          ]
+        ],
+        "shareImage": "/assets/optimized/1793293429213-joy_20261016_125356_786_photo-share.jpg"
+      },
+      {
+        "image": "/uploads/1793293433381-img_6100.jpeg",
+        "sk": "Predný nárazník a svetlomety matného Fordu Mustang",
+        "hu": "A matt Ford Mustang első lökhárítója és fényszórói",
+        "variants": [
+          4032,
+          3024,
+          [
+            [
+              360,
+              "/assets/optimized/1793293433381-img_6100-07744e28ee-360.webp"
+            ],
+            [
+              720,
+              "/assets/optimized/1793293433381-img_6100-07744e28ee-720.webp"
+            ],
+            [
+              1280,
+              "/assets/optimized/1793293433381-img_6100-07744e28ee-1280.webp"
+            ],
+            [
+              1920,
+              "/assets/optimized/1793293433381-img_6100-07744e28ee-1920.webp"
+            ]
+          ]
+        ],
+        "shareImage": "/assets/optimized/1793293433381-img_6100-share.jpg"
+      }
+    ],
+    "updated": "2026-12-18"
+  }
+]
